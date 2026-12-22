@@ -751,7 +751,7 @@
         setText("bJudul", "Produk " + b.nama);
         $("#adProduk").innerHTML = addBtn("produk");
 
-        var prods = S.produk.filter(function (p) { return String(p.brandId) === String(b.id); });
+        var prods = newest(S.produk.filter(function (p) { return String(p.brandId) === String(b.id); }));
 
         $("#prodGrid").innerHTML = prods.length
             ? prods.map(function (p) { return prodCard(p, false, true, true); }).join("")
