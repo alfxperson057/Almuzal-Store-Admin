@@ -1023,7 +1023,7 @@
         }
 
         openForm({
-            title: promo ? "Tambah produk promo" : (item ? "Edit produk" : "Tambah produk"),
+            title: promo ? (item ? "Edit produk promo" : "Tambah produk promo") : (item ? "Edit produk" : "Tambah produk"),
             done: item ? "Produk disimpan." : "Produk ditambahkan.",
             folder: promo ? "promo" : "produk",
             fields: [
@@ -1065,7 +1065,10 @@
                     deskripsi: v.deskripsi, foto: v.foto
                 };
 
-                if (promo) return call("simpanPromo", body);
+                if (promo) {
+                    body.id = item ? item.id : "";
+                    return call("simpanPromo", body);
+                }
 
                 body.id = item ? item.id : "";
                 body.brandId = brandId;
@@ -1132,6 +1135,7 @@
         if (type === "brand") formBrand(item);
         else if (type === "produk") formProduk(item, false);
         else if (type === "explore") formExplore(item);
+        else if (type === "promo") formProduk(item, true);
     }
 
     function add(type, kat) {
@@ -1220,10 +1224,10 @@
         var h = '<span class="tools" data-type="' + type + '" data-id="' + esc(item.id) + '">';
 
         /* Promo hanya bisa ditambah dan dihapus, jadi tanpa pensil. */
-        if (type !== "promo") {
+       
             h += '<span class="tb" role="button" tabindex="0" data-act="edit" title="' + label +
-                '" aria-label="' + label + '">' + IC_EDIT + "</span>";
-        }
+             '" aria-label="' + label + '">' + IC_EDIT + "</span>";
+        
 
         if (type !== "profil" && type !== "footer") {
             h += '<span class="tb" role="button" tabindex="0" data-act="menu" title="Pilihan lainnya"' +
