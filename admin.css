@@ -1,0 +1,650 @@
+/* AMZAI.STORE V2 - Gaya khusus situs ADMIN
+   Ditambahkan di atas style.css (tampilan yang sama dengan situs publik). */
+
+.card {
+    position: relative;
+}
+
+/* ---------- IKON PENSIL DAN TITIK TIGA ---------- */
+.tools {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 3;
+    display: flex;
+    gap: 6px;
+}
+
+.tb {
+    display: inline-flex;
+    width: 34px;
+    height: 34px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 50%;
+    background: rgba(20, 7, 11, .72);
+    color: #fff;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.tb:hover,
+.tb:focus-visible {
+    background: var(--m);
+    transform: scale(1.08);
+}
+
+.adrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.sec .adrow {
+    margin: 0 0 16px 18px;
+}
+
+.hero .adrow {
+    margin-top: 16px;
+}
+
+.adrow .tools {
+    position: static;
+}
+
+.hero .tb {
+    background: rgba(255, 255, 255, .16);
+}
+
+.hero .tb:hover {
+    background: var(--m2);
+}
+
+.info .adrow {
+    margin-top: 18px;
+}
+
+.admadd {
+    padding: 9px 18px;
+    border: 2px dashed var(--m);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--m);
+    font-weight: 700;
+    transition: background .2s, color .2s;
+}
+
+.admadd:hover {
+    background: var(--m);
+    color: #fff;
+}
+
+/* ---------- MENU TITIK TIGA ---------- */
+.admmenu {
+    position: fixed;
+    z-index: 120;
+    display: flex;
+    min-width: 160px;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #eadfe1;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(20, 7, 11, .28);
+}
+
+.admmenu span {
+    padding: 12px 16px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.admmenu span:hover,
+.admmenu span:focus-visible {
+    background: #f6eeee;
+}
+
+.admmenu .danger {
+    color: #b3001b;
+}
+
+/* ---------- BAR ADMIN ---------- */
+.admbar {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 46;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 8px 8px 16px;
+    border-radius: 999px;
+    background: var(--d);
+    color: #fff;
+    font-size: .85rem;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+}
+
+.admbar button {
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--m2);
+    color: #fff;
+    font-weight: 700;
+}
+
+/* ---------- LOGIN ---------- */
+.admlogin {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background:
+        radial-gradient(ellipse at 85% 0, rgba(163, 29, 55, .6), transparent 55%),
+        linear-gradient(135deg, #14070b, #2a0a13 60%, #4a0f1d);
+}
+
+.admlogin[hidden] {
+    display: none;
+}
+
+.admbox {
+    display: grid;
+    width: min(380px, 100%);
+    gap: 12px;
+    padding: 26px 22px;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+}
+
+.admbox h2 {
+    font-size: 1.4rem;
+}
+
+.admbox p {
+    color: #6b5a5e;
+    font-size: .92rem;
+}
+
+.admbox input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font: inherit;
+}
+
+.admbox .btn:disabled {
+    opacity: .6;
+}
+
+#admMsg {
+    min-height: 1.4em;
+    color: var(--m);
+    font-weight: 600;
+}
+
+body.admlocked {
+    overflow: hidden;
+}
+
+body.admlocked .admbar {
+    display: none;
+}
+
+/* ---------- MODAL FORM ---------- */
+.admmodal {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(20, 7, 11, .6);
+}
+
+body.admopen {
+    overflow: hidden;
+}
+
+.admdlg {
+    width: min(560px, 100%);
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    padding: 22px 20px;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+    animation: pin .25s ease both;
+}
+
+.admdlg.small {
+    width: min(420px, 100%);
+}
+
+.admdlg h2 {
+    margin-bottom: 14px;
+    font-size: 1.3rem;
+}
+
+.admdlg > p {
+    margin-bottom: 18px;
+    color: #4a3a3e;
+}
+
+.admdlg form {
+    display: grid;
+    gap: 14px;
+}
+
+.fld {
+    display: grid;
+    gap: 5px;
+}
+
+.fld label {
+    font-weight: 700;
+    font-size: .92rem;
+}
+
+.fld input,
+.fld textarea,
+.fld select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: #fff;
+    font: inherit;
+}
+
+.fld textarea {
+    resize: vertical;
+}
+
+.hint {
+    color: #8a7a7e;
+    font-size: .8rem;
+}
+
+.admerr {
+    min-height: 1.2em;
+    color: #b3001b;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.admbtns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.admbtns .btn:disabled {
+    opacity: .6;
+}
+
+.admbtn {
+    padding: 10px 18px;
+    border: 1px solid var(--m);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--m);
+    font-weight: 700;
+}
+
+.admbtn:hover {
+    background: #f6eeee;
+}
+
+.admbtn.ghost {
+    border-color: #ddd;
+    color: #4a3a3e;
+}
+
+.admbtn.danger {
+    border-color: #b3001b;
+    background: #b3001b;
+    color: #fff;
+}
+
+.admbtn[hidden] {
+    display: none;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+/* ---------- INPUT FOTO ---------- */
+.imgf {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.imgf .pv {
+    display: flex;
+    width: 96px;
+    height: 96px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid #e5dadd;
+    border-radius: 14px;
+    background: #f1ecec;
+    color: #8a7a7e;
+    font-size: .75rem;
+    text-align: center;
+}
+
+.imgf .pv img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.imgf .ib {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.gal .gl {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.gempty {
+    grid-column: 1 / -1;
+    color: #8a7a7e;
+    font-size: .9rem;
+}
+
+.gi {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: #f1ecec;
+}
+
+.gi:first-child {
+    border-color: var(--m);
+}
+
+.gi img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gm {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--m);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 700;
+}
+
+.gb {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    display: flex;
+    gap: 4px;
+}
+
+.gb button {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(20, 7, 11, .75);
+    color: #fff;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.gb button:hover {
+    background: var(--m);
+}
+
+/* ---------- TOAST DAN BUSY ---------- */
+.admtoast {
+    position: fixed;
+    left: 50%;
+    bottom: 76px;
+    z-index: 260;
+    max-width: min(90vw, 420px);
+    padding: 12px 20px;
+    border-radius: 14px;
+    background: var(--d);
+    color: #fff;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 12px);
+    transition: opacity .25s, transform .25s;
+}
+
+.admtoast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.admtoast.bad {
+    background: #b3001b;
+}
+
+.admbusy {
+    position: fixed;
+    inset: 0;
+    z-index: 250;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(20, 7, 11, .55);
+}
+
+.admbusy[hidden] {
+    display: none;
+}
+
+.admbusy > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 22px;
+    border-radius: 16px;
+    background: #fff;
+    font-weight: 700;
+}
+
+.admbusy i {
+    width: 20px;
+    height: 20px;
+    border: 3px solid #eadfe1;
+    border-top-color: var(--m);
+    border-radius: 50%;
+    animation: admspin .8s linear infinite;
+}
+
+@keyframes admspin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 520px) {
+    .admmodal {
+        align-items: flex-end;
+        padding: 8px;
+    }
+
+    .admbar {
+        left: 10px;
+        bottom: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admdlg,
+    .admbusy i {
+        animation: none !important;
+    }
+}
+
+/* ---------- FOOTER: ikon admin ---------- */
+.ft .tb {
+    background: rgba(255, 255, 255, .16);
+}
+
+.ft .tb:hover {
+    background: var(--m2);
+}
+
+/* ---------- PRATINJAU LOGO BULAT ---------- */
+.imgf .pv.circ,
+.imgf .pv.circ img {
+    border-radius: 50%;
+}
+
+/* ---------- EDITOR POTONG GAMBAR ---------- */
+.admcrop {
+    z-index: 170;
+}
+
+.admcrop .admdlg {
+    justify-items: center;
+}
+
+.cropvp {
+    position: relative;
+    margin: 0 auto 14px;
+    overflow: hidden;
+    background:
+        repeating-conic-gradient(#e9e2e3 0 25%, #fff 0 50%) 50% / 20px 20px;
+    cursor: grab;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.cropvp:active {
+    cursor: grabbing;
+}
+
+.cropvp.circ {
+    border-radius: 18px;
+}
+
+.cropvp.sq {
+    border-radius: 18px;
+}
+
+.cropvp img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: none;
+    transform-origin: center;
+    pointer-events: none;
+}
+
+.cropmask {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.cropvp.circ .cropmask {
+    border-radius: 50%;
+    box-shadow: 0 0 0 999px rgba(20, 7, 11, .55), inset 0 0 0 3px rgba(255, 255, 255, .9);
+}
+
+.cropvp.sq .cropmask {
+    margin: 0;
+    border-radius: 14%;
+    box-shadow: 0 0 0 999px rgba(20, 7, 11, .55), inset 0 0 0 3px rgba(255, 255, 255, .9);
+}
+
+.cropzoom {
+    width: min(300px, 100%);
+    accent-color: var(--m);
+}
+
+.cropbtns {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 12px 0 8px;
+}
+
+.admcrop .hint {
+    text-align: center;
+}
+
+.admcrop .admbtns {
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* ---------- BAR ADMIN: tidak menutupi navbar dan ikon footer ---------- */
+body.isadmin .ft {
+    padding-bottom: 92px;
+}
+
+@media (max-width: 820px) {
+    .admbar {
+        top: 8px;
+        bottom: auto;
+        left: 8px;
+        padding: 4px 4px 4px 12px;
+        font-size: .75rem;
+    }
+
+    .admbar button {
+        padding: 4px 10px;
+    }
+
+    body.isadmin .ft {
+        padding-bottom: calc(var(--navh) + 28px);
+    }
+
+    body.isadmin .pg {
+        padding-top: 52px;
+    }
+}
+
+
+.admbtns [data-r] {
+    opacity: 1;
+    transform: none;
+}
+.pw{position:relative}
+.pw input{padding-right:46px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:flex;padding:8px;border:0;background:none;color:#8a7a7e}
+.eye[aria-pressed=true]{color:var(--m)}

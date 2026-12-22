@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#7a1424">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Komentar - Almuzal.Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body data-page="komentar">
+    <nav id="nav"></nav>
+    <main class="page">
+        <div class="wrap pg">
+            <section class="kform" data-r="up">
+                <h1>Komentar <span id="kTotal">(0)</span></h1>
+                <label for="kNama">Nama</label>
+                <input type="text" id="kNama" maxlength="50" placeholder="Nama kamu" autocomplete="name">
+                <label for="kIsi">Komentar</label>
+                <textarea id="kIsi" maxlength="1000" rows="4" placeholder="Tulis komentar kamu"></textarea>
+                <label for="kFoto">Foto Profil</label>
+                <div class="kfoto"><img id="kPrev" alt="" hidden><input type="file" id="kFoto" accept="image/*"></div>
+                <label>Rating</label>
+                <div class="stars" id="kStars" role="group" aria-label="Rating bintang"></div>
+                <button class="btn" id="kKirim" type="button">Kirim komentar</button>
+                <p id="kMsg" role="status"></p>
+            </section>
+            <section id="kList"></section>
+        </div>
+        <footer class="ft" id="ft"></footer>
+    </main>
+    <a class="back" href="index.html">&#11013; Kembali</a>
+    <script src="config.js"></script>
+    <script src="icons.js"></script>
+    <script src="admin.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

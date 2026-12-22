@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#7a1424">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Brand - Almuzal.Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body data-page="brand">
+    <nav id="nav"></nav>
+    <main class="page">
+        <!-- BANNER (daftar brand atau satu brand) -->
+        <header class="hero" id="top">
+            <div class="wrap hero-in solo" id="heroIn">
+                <div>
+                    <p class="kicker" data-r="down" id="bKicker">Jelajahi</p>
+                    <h1 data-r="up" id="bNama">Semua Brand</h1>
+                    <p class="d" data-r="up" style="--i:2" id="bDesc">Temukan koleksi dari brand pilihan.</p>
+                    <div class="adrow" id="adBrandHero"></div>
+                </div>
+                <div class="hero-img pc-only" data-r="right" id="bImgBox">
+                    <img src="image/logo-amzal.jpg" alt="" id="bLogo">
+                </div>
+            </div>
+        </header>
+
+        <!-- SEMUA BRAND -->
+        <section class="sec wrap" id="semuaBrand">
+            <div class="shead">
+                <div>
+                    <h2 data-r="left">Semua Brand</h2>
+                    <p class="sub" data-r="left">Pilih brand untuk melihat produknya.</p>
+                </div>
+            </div>
+            <div class="adrow" id="adBrand"></div>
+            <div class="grid g2" id="brandGrid"><p class="kinfo empty">Memuat brand...</p></div>
+        </section>
+
+        <!-- PRODUK SATU BRAND -->
+        <section class="sec wrap" id="isiBrand" hidden>
+            <div class="shead">
+                <div>
+                    <h2 data-r="left" id="bJudul">Produk</h2>
+                    <p class="sub" data-r="left">Temukan berbagai produk.</p>
+                </div>
+            </div>
+            <div class="adrow" id="adProduk"></div>
+            <div class="grid g2" id="prodGrid"></div>
+        </section>
+
+        <footer class="ft" id="ft"></footer>
+    </main>
+    <a class="back" id="backLink" href="index.html#brand">&#11013; Kembali</a>
+    <script src="config.js"></script>
+    <script src="icons.js"></script>
+    <script src="admin.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
